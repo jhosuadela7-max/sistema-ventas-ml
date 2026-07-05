@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CAPA BASE 
+   Nota: Quitamos bg-codart-bg y text-codart-white de aquí.
+   Ahora los colores se controlan dinámicamente en MainLayout.jsx
+   para permitir el cambio entre Modo Día y Noche.
+*/
+@layer base {
+  body {
+    @apply font-sans antialiased overflow-hidden bg-codart-light text-codart-textDark dark:bg-codart-bg dark:text-white transition-colors duration-300;
+  }
+}
+
+/* SCROLLBAR PERSONALIZADO 
+   Se adapta automáticamente al tema claro/oscuro
+*/
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    /* Modo Claro: Gris suave | Modo Oscuro: Gris oscuro */
+    @apply bg-gray-300 dark:bg-slate-700 rounded-full transition-colors duration-300;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    /* Al pasar el mouse, se pone azul corporativo */
+    @apply bg-codart-blue;
+  }
+}
+
+/* ANIMACIONES UTILITARIAS */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
